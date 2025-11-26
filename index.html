@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>https://github.com/MertDoganCo/cesursan/tree/main
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cesursan Filtre - Kapsamlı Dijital Büyüme Stratejisi | More Dijital</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'soil': {
+                            50: '#f9fafb',
+                            100: '#f3f4f6',
+                            800: '#1f2937',
+                            900: '#111827',
+                        },
+                        'brand': {
+                            light: '#34d399', // Light Green
+                            DEFAULT: '#059669', // Emerald 600
+                            dark: '#064e3b', // Emerald 900
+                        },
+                        'accent': {
+                            DEFAULT: '#d97706', // Amber 600
+                            light: '#fcd34d',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+                        'glow': '0 0 15px rgba(5, 150, 105, 0.15)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #f3f4f6; color: #1f2937; }
+        .chart-wrapper {
+            position: relative;
+            width: 100%;
+            height: 350px;
+            max-width: 100%;
+        }
+        .nav-btn {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .nav-btn::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background-color: #059669;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        .nav-btn.active::after { width: 80%; }
+        .nav-btn.active { color: #059669; font-weight: 600; }
+        
+        .animate-enter { animation: enterUp 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+        @keyframes enterUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Custom Scrollbar for tables/content */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+
+    <!-- Chosen Palette: Profesyonel Tarım (Koyu Yeşil, Toprak Gri, Vurgu Kehribar) -->
+    <!-- Application Structure Plan:
+         1. Hero: Etkileyici başlık ve ajans logosu.
+         2. Tab Menü: Analiz -> Rakip -> Strateji -> Hesaplayıcı -> Yol Haritası.
+         3. Bölümler:
+            - Pazar & Persona: Hedef kitleyi (Ahmet Amca) detaylandıran kartlar.
+            - Rekabet: Radar grafik ve detaylı karşılaştırma tablosu.
+            - SWOT: Etkileşimli grid.
+            - Strateji (Ads & İçerik): Huni görselleştirmesi, içerik pasta grafiği.
+            - Simülatör (Wow Faktörü): Bütçe girince tahmini sonuç gösteren araç.
+            - SEO & Zaman Çizelgesi: Gantt şeması benzeri HTML yapı.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-40 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-brand rounded-lg flex items-center justify-center text-white font-bold text-xl shadow-glow">C</div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900 leading-tight">Cesursan Filtre</h1>
+                        <p class="text-xs text-gray-500 font-medium">Büyüme Stratejisi v2.0</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <span class="hidden md:block text-xs font-semibold text-gray-400 uppercase tracking-wider">More Dijital Ajans</span>
+                    <button onclick="window.print()" class="bg-gray-100 hover:bg-gray-200 text-gray-600 px-4 py-2 rounded-md text-sm font-medium transition">
+                        PDF Olarak Kaydet
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Navigation -->
+            <div class="flex space-x-1 md:space-x-8 overflow-x-auto pb-1 -mb-px" id="nav-container">
+                <!-- Javascript will populate this -->
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+        <div id="app-view" class="min-h-[600px]">
+            <!-- Dynamic Views Injected Here -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 mt-auto">
+        <div class="max-w-7xl mx-auto py-8 px-4 text-center">
+            <p class="text-sm text-gray-500">© 2025 More Dijital Ajans. Gizli ve Özerk Belgedir.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts & Data -->
+    <script>
+        // --- DATA STORE ---
+        const DATA = {
+            competitors: {
+                labels: ['Fiyat Rekabeti', 'Ürün Kalitesi', 'Dijital Varlık', 'Müşteri Hizmetleri', 'Marka Bilinirliği', 'Lojistik'],
+                cesursan: [85, 90, 30, 70, 50, 80],
+                global: [40, 95, 95, 60, 95, 75],
+                local: [90, 50, 40, 40, 30, 60]
+            },
+            adContent: {
+                labels: ['Eğitici/Nasıl Yapılır (Video)', 'Müşteri Deneyimi/Referans', 'Ürün Tanıtım/Özellik', 'Kampanya/Fırsat'],
+                data: [40, 25, 20, 15], // Percentage
+                colors: ['#059669', '#10b981', '#34d399', '#f59e0b']
+            },
+            keywords: {
+                labels: ['Damlama Filtresi', 'Hidrosiklon', 'Gübre Tankı', 'Otomatik Filtre', 'Tarla Sulama Sistemleri'],
+                vol: [12500, 3800, 8200, 2100, 45000], // Monthly searches
+                diff: [45, 60, 25, 55, 80] // Difficulty
+            },
+            simulatorRates: {
+                cpm: 25, // Cost per 1000 impressions (TL)
+                ctr: 1.8, // Click through rate (%)
+                cpc: 1.38, // Cost per click (TL) calculated roughly
+                convRate: 2.5 // Landing page to lead form conversion (%)
+            }
+        };
+
+        // --- VIEWS ---
+
+        // 1. Pazar & Persona (Market & Persona)
+        function renderMarket() {
+            return `
+                <div class="animate-enter space-y-8">
+                    <!-- Intro Header -->
+                    <div class="bg-white p-8 rounded-2xl shadow-soft border-l-8 border-brand">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-2">Durum Tespiti: "Dijitalde Görünmez Dev"</h2>
+                        <p class="text-gray-600 leading-relaxed text-lg">
+                            Cesursan, sahada (offline) kurduğu güveni dijitale taşıyamamış durumda. Rakipler, ürün kalitesi daha düşük olsa bile dijital algı yönetimiyle pazar payı çalıyor. 
+                            Hedefimiz: <strong>Geleneksel kaliteyi modern iletişimle harmanlamak.</strong>
+                        </p>
+                    </div>
+
+                    <!-- Persona Card -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- Profile Image & Stats -->
+                        <div class="bg-white p-6 rounded-2xl shadow-soft col-span-1 border border-gray-100 relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-24 h-24 bg-brand-light opacity-20 rounded-bl-full -mr-4 -mt-4"></div>
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-16 h-16 bg-gray-200 rounded-full flex items-center justify-center text-3xl">👨🏻‍🌾</div>
+                                <div>
+                                    <h3 class="font-bold text-xl text-gray-900">Çiftçi Ahmet</h3>
+                                    <p class="text-sm text-gray-500">Konya / 45 Yaşında</p>
+                                </div>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="flex justify-between text-sm border-b pb-2">
+                                    <span class="text-gray-500">Arazi:</span>
+                                    <span class="font-medium">150 Dönüm Mısır</span>
+                                </div>
+                                <div class="flex justify-between text-sm border-b pb-2">
+                                    <span class="text-gray-500">Teknoloji:</span>
+                                    <span class="font-medium">Facebook & WhatsApp</span>
+                                </div>
+                                <div class="flex justify-between text-sm pb-2">
+                                    <span class="text-gray-500">Öncelik:</span>
+                                    <span class="font-medium text-brand">Dayanıklılık & Servis</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pain Points & Needs -->
+                        <div class="bg-white p-6 rounded-2xl shadow-soft md:col-span-2 border border-gray-100 flex flex-col justify-center">
+                            <h3 class="font-bold text-lg text-gray-800 mb-4">Ahmet Bey'in Sorunları & Çözümümüz</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="bg-red-50 p-4 rounded-xl border border-red-100">
+                                    <h4 class="font-bold text-red-800 text-sm mb-1">🔴 Acı Noktası (Sorun)</h4>
+                                    <p class="text-xs text-red-600">"Geçen yıl aldığım filtre tıkandı, muhatap bulamadım. Ürünüm tarlada yandı."</p>
+                                </div>
+                                <div class="bg-brand-light bg-opacity-10 p-4 rounded-xl border border-brand-light border-opacity-30">
+                                    <h4 class="font-bold text-brand-dark text-sm mb-1">🟢 Cesursan Çözümü</h4>
+                                    <p class="text-xs text-brand-dark">"7/24 Yedek Parça Garantisi" vurgusu ve "Nasıl Temizlenir?" videoları ile güven inşası.</p>
+                                </div>
+                                <div class="bg-red-50 p-4 rounded-xl border border-red-100">
+                                    <h4 class="font-bold text-red-800 text-sm mb-1">🔴 Acı Noktası (Sorun)</h4>
+                                    <p class="text-xs text-red-600">"İnternetteki fiyatlar karışık, hangisi doğru ürün bilemiyorum."</p>
+                                </div>
+                                <div class="bg-brand-light bg-opacity-10 p-4 rounded-xl border border-brand-light border-opacity-30">
+                                    <h4 class="font-bold text-brand-dark text-sm mb-1">🟢 Cesursan Çözümü</h4>
+                                    <p class="text-xs text-brand-dark">Facebook Lead Form ile "Uzmanımız Sizi Arasın, Doğru Ürünü Seçin" kurgusu.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 2. Rekabet Analizi (Competitor)
+        function renderCompetition() {
+            setTimeout(() => {
+                const ctx = document.getElementById('radarChart').getContext('2d');
+                new Chart(ctx, {
+                    type: 'radar',
+                    data: {
+                        labels: DATA.competitors.labels,
+                        datasets: [
+                            {
+                                label: 'Cesursan',
+                                data: DATA.competitors.cesursan,
+                                backgroundColor: 'rgba(5, 150, 105, 0.2)',
+                                borderColor: '#059669',
+                                pointBackgroundColor: '#059669',
+                                borderWidth: 2
+                            },
+                            {
+                                label: 'Global Lider',
+                                data: DATA.competitors.global,
+                                backgroundColor: 'rgba(156, 163, 175, 0.1)',
+                                borderColor: '#6b7280',
+                                borderWidth: 1,
+                                borderDash: [5, 5]
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            r: {
+                                angleLines: { display: true, color: '#e5e7eb' },
+                                grid: { color: '#e5e7eb' },
+                                pointLabels: { font: { size: 11, family: 'Inter' } },
+                                suggestedMin: 0,
+                                suggestedMax: 100
+                            }
+                        },
+                        plugins: { legend: { position: 'bottom' } }
+                    }
+                });
+            }, 50);
+
+            return `
+                <div class="animate-enter grid grid-cols-1 lg:grid-cols-3 gap-8 h-full">
+                    <!-- Chart Section -->
+                    <div class="lg:col-span-1 bg-white p-6 rounded-2xl shadow-soft flex flex-col">
+                        <h3 class="font-bold text-gray-800 mb-4 text-center">Marka Konumlandırma Haritası</h3>
+                        <div class="chart-wrapper flex-grow">
+                            <canvas id="radarChart"></canvas>
+                        </div>
+                        <p class="text-xs text-center text-gray-500 mt-4 italic">Cesursan kalite ve fiyatta güçlü, dijitalde zayıf.</p>
+                    </div>
+
+                    <!-- Analysis Table -->
+                    <div class="lg:col-span-2 space-y-6">
+                        <div class="bg-white p-6 rounded-2xl shadow-soft">
+                            <h3 class="font-bold text-lg text-gray-900 mb-4">Rakip Strateji Analizi</h3>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-sm text-left">
+                                    <thead class="bg-gray-50 text-gray-600 font-semibold uppercase text-xs">
+                                        <tr>
+                                            <th class="px-4 py-3 rounded-l-lg">Rakip Tipi</th>
+                                            <th class="px-4 py-3">Ana Stratejisi</th>
+                                            <th class="px-4 py-3">Facebook Durumu</th>
+                                            <th class="px-4 py-3 rounded-r-lg">Bizim Karşı Hamlemiz</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-gray-100">
+                                        <tr>
+                                            <td class="px-4 py-4 font-bold text-gray-800">Global Markalar</td>
+                                            <td class="px-4 py-4 text-gray-600">Marka bilinirliği & Prestij</td>
+                                            <td class="px-4 py-4"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs">Çok Aktif</span></td>
+                                            <td class="px-4 py-4 text-brand-dark font-medium">"Yerli Üretim, Hızlı Parça" kozunu oyna.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-4 py-4 font-bold text-gray-800">Yerel (Düşük Segment)</td>
+                                            <td class="px-4 py-4 text-gray-600">Sadece Fiyat Kırma</td>
+                                            <td class="px-4 py-4"><span class="bg-yellow-100 text-yellow-700 px-2 py-1 rounded text-xs">Düzensiz</span></td>
+                                            <td class="px-4 py-4 text-brand-dark font-medium">Uzun ömürlülük videoları ile kalite farkını göster.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-4 py-4 font-bold text-gray-800">Cesursan (Biz)</td>
+                                            <td class="px-4 py-4 text-gray-600">Ürün Odaklılık</td>
+                                            <td class="px-4 py-4"><span class="bg-red-100 text-red-700 px-2 py-1 rounded text-xs">Zayıf</span></td>
+                                            <td class="px-4 py-4 text-brand-dark font-medium">Ürünü değil, çiftçinin kazancını anlat.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Key Insight Box -->
+                        <div class="bg-accent bg-opacity-10 border border-accent border-opacity-20 p-4 rounded-xl flex items-start gap-3">
+                            <span class="text-2xl">💡</span>
+                            <div>
+                                <h4 class="font-bold text-accent-700">Fırsat Penceresi</h4>
+                                <p class="text-sm text-gray-700 mt-1">
+                                    Global rakipler çiftçiye "uzak ve pahalı" geliyor. Yerel rakipler ise "kalitesiz". 
+                                    Cesursan, <strong>"Ulaşılabilir Kalite"</strong> konumlamasıyla Facebook'taki boşluğu doldurabilir.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 3. Strateji & Simülatör (Strategy)
+        function renderStrategy() {
+            setTimeout(() => {
+                const ctx = document.getElementById('contentChart').getContext('2d');
+                new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: DATA.adContent.labels,
+                        datasets: [{
+                            data: DATA.adContent.data,
+                            backgroundColor: DATA.adContent.colors,
+                            borderWidth: 0,
+                            hoverOffset: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { 
+                            legend: { position: 'right', labels: { font: { size: 11 }, boxWidth: 12 } } 
+                        },
+                        cutout: '70%'
+                    }
+                });
+            }, 50);
+
+            // Simulator logic is handled by global update function below
+            return `
+                <div class="animate-enter space-y-8">
+                    
+                    <!-- Top: Funnel & Content -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        
+                        <!-- Content Strategy Chart -->
+                        <div class="bg-white p-6 rounded-2xl shadow-soft">
+                            <h3 class="font-bold text-gray-900 mb-2">Facebook İçerik Karması</h3>
+                            <p class="text-xs text-gray-500 mb-4">Sadece satış değil, güven inşası odaklı dağılım.</p>
+                            <div class="chart-wrapper" style="height: 200px;">
+                                <canvas id="contentChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Funnel Steps -->
+                        <div class="space-y-3 flex flex-col justify-center">
+                            <div class="bg-white p-4 rounded-xl shadow-sm border-l-4 border-gray-300 flex justify-between items-center opacity-70">
+                                <div>
+                                    <div class="text-xs font-bold text-gray-500 uppercase">Aşama 1: Erişim</div>
+                                    <div class="font-bold text-gray-800">Video Reklamları</div>
+                                </div>
+                                <div class="text-2xl">👁️</div>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl shadow-sm border-l-4 border-brand-light flex justify-between items-center">
+                                <div>
+                                    <div class="text-xs font-bold text-brand-light uppercase">Aşama 2: Etkileşim</div>
+                                    <div class="font-bold text-gray-800">Eğitici İçerik & Yorumlar</div>
+                                </div>
+                                <div class="text-2xl">💬</div>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl shadow-lg border-l-4 border-brand transform scale-105 transition">
+                                <div>
+                                    <div class="text-xs font-bold text-brand uppercase">Aşama 3: Dönüşüm</div>
+                                    <div class="font-bold text-gray-900">Lead Form (Talep Toplama)</div>
+                                </div>
+                                <div class="text-2xl">📝</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CALCULATOR SECTION (WOW FACTOR) -->
+                    <div class="bg-gray-900 rounded-2xl p-8 text-white shadow-2xl relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-64 h-64 bg-brand opacity-10 rounded-full -mr-16 -mt-16 blur-3xl"></div>
+                        
+                        <div class="relative z-10">
+                            <h3 class="text-2xl font-bold mb-2 flex items-center gap-2">
+                                <span>🚀</span> ROI Simülatörü
+                            </h3>
+                            <p class="text-gray-400 text-sm mb-8">Aylık reklam bütçenizi girin, tahmini potansiyel müşteri (Lead) sayısını hesaplayalım.</p>
+
+                            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 items-end">
+                                <div class="md:col-span-1">
+                                    <label class="block text-xs font-bold text-brand-light uppercase mb-2">Aylık Bütçe (TL)</label>
+                                    <input type="number" id="budgetInput" value="10000" step="1000" min="1000" 
+                                        class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white font-mono text-lg focus:outline-none focus:border-brand transition"
+                                        oninput="updateCalculator()">
+                                </div>
+
+                                <!-- Dynamic Results -->
+                                <div class="md:col-span-3 grid grid-cols-3 gap-4">
+                                    <div class="bg-gray-800 p-4 rounded-xl border border-gray-700">
+                                        <div class="text-xs text-gray-400 mb-1">Gösterim</div>
+                                        <div id="res-imp" class="text-xl font-bold text-white">-</div>
+                                    </div>
+                                    <div class="bg-gray-800 p-4 rounded-xl border border-gray-700">
+                                        <div class="text-xs text-gray-400 mb-1">Tahmini Tıklama</div>
+                                        <div id="res-click" class="text-xl font-bold text-brand-light">-</div>
+                                    </div>
+                                    <div class="bg-brand bg-opacity-20 p-4 rounded-xl border border-brand border-opacity-50">
+                                        <div class="text-xs text-brand-light mb-1 font-bold">POTANSİYEL TALEP (LEAD)</div>
+                                        <div id="res-lead" class="text-2xl font-bold text-white">-</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-4 italic">*Veriler sektör ortalamalarına (CPC: 1.38 TL) göre tahmin edilmiştir. Kesin sonuçlar kampanya performansına göre değişir.</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 4. SEO & Roadmap (Yol Haritası)
+        function renderSEO() {
+            setTimeout(() => {
+                const ctx = document.getElementById('seoBarChart').getContext('2d');
+                new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: DATA.keywords.labels,
+                        datasets: [
+                            {
+                                label: 'Aylık Aranma Hacmi',
+                                data: DATA.keywords.vol,
+                                backgroundColor: '#059669',
+                                borderRadius: 4,
+                                barThickness: 20
+                            }
+                        ]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: { x: { grid: { display: false } } }
+                    }
+                });
+            }, 50);
+
+            return `
+                <div class="animate-enter space-y-8">
+                    <!-- Intro -->
+                    <div class="flex justify-between items-end">
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-900">SEO & İçerik Yol Haritası</h2>
+                            <p class="text-gray-500 mt-1">Sadece reklamla değil, Google aramalarıyla da sürdürülebilir trafik.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <!-- Keyword Opportunity -->
+                        <div class="lg:col-span-1 bg-white p-6 rounded-2xl shadow-soft">
+                            <h3 class="font-bold text-gray-800 mb-4">Fırsat Kelimeleri</h3>
+                            <div class="chart-wrapper" style="height: 300px;">
+                                <canvas id="seoBarChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- 6 Month Roadmap (Timeline) -->
+                        <div class="lg:col-span-2 bg-white p-6 rounded-2xl shadow-soft">
+                            <h3 class="font-bold text-gray-800 mb-6">6 Aylık Uygulama Planı</h3>
+                            
+                            <div class="space-y-6 relative border-l-2 border-gray-200 ml-3 pl-8">
+                                <!-- Month 1 -->
+                                <div class="relative">
+                                    <div class="absolute -left-[41px] top-0 w-6 h-6 bg-brand rounded-full border-4 border-white shadow-sm"></div>
+                                    <h4 class="font-bold text-gray-900">1. Ay: Temel Kurulum & Teknik SEO</h4>
+                                    <ul class="text-sm text-gray-600 mt-2 list-disc list-inside space-y-1">
+                                        <li>Web sitesi hız optimizasyonu (Mobil öncelikli).</li>
+                                        <li>Google My Business (Haritalar) kaydının güncellenmesi.</li>
+                                        <li>Facebook Pixel & Dönüşüm API kurulumu.</li>
+                                    </ul>
+                                </div>
+                                <!-- Month 2-3 -->
+                                <div class="relative">
+                                    <div class="absolute -left-[41px] top-0 w-6 h-6 bg-gray-300 rounded-full border-4 border-white shadow-sm"></div>
+                                    <h4 class="font-bold text-gray-900">2-3. Ay: İçerik Üretimi & Reklam Başlangıcı</h4>
+                                    <ul class="text-sm text-gray-600 mt-2 list-disc list-inside space-y-1">
+                                        <li>Blog: "Damlama sulama filtresi temizliği nasıl yapılır?"</li>
+                                        <li>Video: Ürün dayanıklılık test videolarının çekimi.</li>
+                                        <li>Facebook "Trafik" ve "Video İzleme" reklamlarının başlaması.</li>
+                                    </ul>
+                                </div>
+                                <!-- Month 4-6 -->
+                                <div class="relative">
+                                    <div class="absolute -left-[41px] top-0 w-6 h-6 bg-gray-300 rounded-full border-4 border-white shadow-sm"></div>
+                                    <h4 class="font-bold text-gray-900">4-6. Ay: Ölçekleme & Lead Gen</h4>
+                                    <ul class="text-sm text-gray-600 mt-2 list-disc list-inside space-y-1">
+                                        <li>Facebook Lead Form reklamlarıyla direkt talep toplama.</li>
+                                        <li>Retargeting (Yeniden Pazarlama): Sitenizi gezenlere özel teklifler.</li>
+                                        <li>CRM entegrasyonu ile gelen taleplerin satış ekibine aktarımı.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- CORE FUNCTIONS ---
+
+        const NAV_ITEMS = [
+            { id: 'market', label: '1. Pazar & Persona', render: renderMarket },
+            { id: 'competition', label: '2. Rakip Analizi', render: renderCompetition },
+            { id: 'strategy', label: '3. Strateji & Simülatör', render: renderStrategy },
+            { id: 'seo', label: '4. SEO Yol Haritası', render: renderSEO },
+        ];
+
+        let currentTabId = 'market';
+
+        function init() {
+            const navContainer = document.getElementById('nav-container');
+            
+            NAV_ITEMS.forEach(item => {
+                const btn = document.createElement('button');
+                btn.className = `nav-btn px-4 py-3 text-sm font-medium whitespace-nowrap text-gray-500 hover:text-gray-800 ${item.id === currentTabId ? 'active' : ''}`;
+                btn.innerText = item.label;
+                btn.onclick = () => switchTab(item.id);
+                navContainer.appendChild(btn);
+            });
+
+            switchTab('market'); // Load initial
+        }
+
+        function switchTab(id) {
+            currentTabId = id;
+            
+            // UI Update
+            document.querySelectorAll('.nav-btn').forEach((btn, idx) => {
+                if (NAV_ITEMS[idx].id === id) btn.classList.add('active');
+                else btn.classList.remove('active');
+            });
+
+            // Content Render
+            const contentDiv = document.getElementById('app-view');
+            contentDiv.innerHTML = ''; // Clear
+            contentDiv.innerHTML = NAV_ITEMS.find(i => i.id === id).render();
+
+            // Run Simulator if on Strategy page
+            if(id === 'strategy') {
+                setTimeout(updateCalculator, 100);
+            }
+        }
+
+        // Simulator Logic
+        function updateCalculator() {
+            const budgetInput = document.getElementById('budgetInput');
+            if(!budgetInput) return;
+
+            const budget = parseFloat(budgetInput.value) || 0;
+            const rates = DATA.simulatorRates;
+
+            // Calculations
+            const clicks = Math.floor(budget / rates.cpc);
+            const impressions = Math.floor((clicks / rates.ctr) * 100);
+            const leads = Math.floor(clicks * (rates.convRate / 100));
+
+            // DOM Updates with animation effect (simple text replacement)
+            document.getElementById('res-imp').innerText = impressions.toLocaleString('tr-TR');
+            document.getElementById('res-click').innerText = clicks.toLocaleString('tr-TR');
+            document.getElementById('res-lead').innerText = leads.toLocaleString('tr-TR');
+        }
+
+        // Start App
+        document.addEventListener('DOMContentLoaded', init);
+
+    </script>
+</body>
+</html>
